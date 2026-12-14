@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>The Thirteenth Bell · English Adventure</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="row">
+      <span id="crest"></span><strong id="brand"></strong>
+      <nav></nav>
+    </div>
+  </header>
+  <main>
+    <section id="vista">
+      <div class="row">
+        <div>
+          <small id="chapter"></small>
+          <h1></h1>
+        </div>
+        <button id="turn" onclick="party()"></button>
+      </div>
+    </section>
+    <div class="content">
+      <section id="story"></section>
+      <section id="play" aria-live="polite"></section>
+    </div>
+  </main>
+  <footer>
+    <span id="save"></span
+    ><button onclick="restart()">Restart adventure</button>
+  </footer>
+  <dialog>
+    <div class="row">
+      <h2></h2>
+      <button aria-label="Close" onclick="closeBox()">✕</button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+  <script src="story.js"></script>
+  <script src="game.js"></script>
+  <script src="editor.js"></script>
+</html>

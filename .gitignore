@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules/
+dist/
+dist-single/
+release/
+
+# logs and editor files
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# secrets (translation proxy credentials live only on the server)
+.env
+.env.*
+!.env.example
+server/**/.env

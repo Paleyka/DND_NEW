@@ -1,0 +1,192 @@
+import type { SceneNode, Choice } from '../../../../types';
+
+const finalChoices = (suffix: string): Choice[] => [
+  { id: 'fragment' + suffix, label: 'Show him the splinter from Queen Elsabet’s diary', intent: 'Let him see what the crown really did — in his ancestor’s own words', when: { allOf: [{ item: 'crown_fragment' }, { notFlag: 'king_shown' }] }, next: 'c5_fragment' },
+  { id: 'release' + suffix, label: 'Ring the bell and ask him to speak the Release', intent: 'Break the curse the only safe way', when: { allOf: [{ item: 'bell_tongue' }, { notFlag: 'plea_failed' }] }, showLocked: true, lockedHint: 'A bell cannot ring without its tongue.', next: 'c5_ritual' },
+  { id: 'agreement' + suffix, label: 'Negotiate a written agreement', intent: 'Diplomacy — terms nobody can twist', when: { notFlag: 'agreement_tried' }, next: 'c5_bargain_read' },
+  { id: 'accept' + suffix, label: 'Accept the king’s bargain', intent: 'Pay his price so the sleepers can go home tonight', next: 'c5_accept' },
+  { id: 'destroy' + suffix, label: 'Seize the crown and break it', intent: 'End it by force, whatever is lost', next: 'c5_destroy' },
+  { id: 'fight' + suffix, label: 'Fight the king', intent: 'Hostility — he will not stop unless he is stopped', next: 'c5_fight' },
+  { id: 'freely' + suffix, label: 'Turn to the sleepers: ask them to take back what they gave', intent: 'They said yes in a dream. They can say no awake.', when: { allOf: [{ flag: 'rev_willing' }, { notFlag: 'freely_tried' }, { anyOf: [{ flag: 'knows_release' }, { flag: 'rev_fever' }] }] }, next: 'c5_freely', ability: 'SPK' },
+  { id: 'order' + suffix, label: 'Give the crown to the Chancellor for “safe keeping”', intent: 'The Order is calm, organised — and has been kind to you', when: { allOf: [{ reputationAtLeast: { faction: 'order', value: 1 } }, { notFlag: 'rev_order' }] }, next: 'c5_order' },
+  { id: 'expose' + suffix, label: 'Expose the Chancellor before the whole hall', intent: 'He asked for the crown from the vault — you have the proof', when: { allOf: [{ flag: 'chancellor_exposed' }, { notFlag: 'exposed_done' }] }, next: 'c5_expose' },
+  { id: 'claim' + suffix, label: 'Take the crown for yourself', intent: 'Power — perhaps you could use it better', next: 'c5_claim' },
+];
+
+export const CH5: SceneNode[] = [
+  {
+    id: 'c5_start', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Hollow King', speaker: 'aldric', checkpoint: true,
+    text: [
+      'The great hall of Ashenmoor is full of people, and silent. The sleepers stand along the walls, nine of them, lanterns raised, faces calm. Tam is closest to the door.',
+      'At the far end, beside the throne, a girl of about eleven lies asleep in a bed with a white cover, breathing too lightly. And on the steps of the throne sits a tired man in a plain black coat, holding a crown in both hands. It is pale gold, thin as paper, and completely hollow — you can see the candlelight through it.',
+      'He has not put it on yet. He looks up at you as if he has been expecting someone for a long time.',
+    ],
+    onEnter: { location: 'hollow_throne', meet: ['aldric', 'wynn', 'varre'], objectives: { add: ['q_king'] }, advanceTo: 93 },
+    present: ['aldric', 'wynn', 'varre'],
+    next: 'c5_listen',
+  },
+  {
+    id: 'c5_listen', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The King Speaks', speaker: 'aldric',
+    text: ['King Aldric does not call his guards. He speaks quietly, the way people speak in a room where someone is sleeping.'],
+    exercise: 'c5_king',
+    check: { ability: 'UND', dc: 14, label: 'Understanding check — see the man behind the crown' },
+    success: {
+      text: ['You understand him completely, and that is the hardest part: he is not lying. He believes every word. He is a father, and he is frightened, and he has run out of good choices.', '“Yes,” he says, watching your face. “You see it. Good. Now we can talk.”'],
+      effects: { trust: [{ npc: 'aldric', delta: 2 }], setFlags: ['understood_king'], clues: ['wynn_ill'], xp: 30 },
+      next: 'c5_decide',
+    },
+    failure: {
+      text: ['His words are calm and reasonable and you cannot find the crack in them. Perhaps there is none. He watches you struggle with polite patience.'],
+      effects: { clues: ['wynn_ill'], xp: 10 },
+      next: 'c5_decide',
+    },
+  },
+  {
+    id: 'c5_decide', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Choice', speaker: 'aldric',
+    text: [
+      '“The moon rises in an hour,” says Aldric. “I will put on the crown then — unless you give me a better answer. I have a bargain for you, if you want one: give me a year of your own life, and I will send the sleepers home tonight. A year is not so much. She is eleven.”',
+      'The crown waits in his hands. The silence waits with it.',
+    ],
+    choices: finalChoices(''),
+  },
+  {
+    id: 'c5_fragment', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'Elsabet’s Splinter', speaker: 'aldric',
+    text: [
+      'You hold out the splinter. The crown in his hands chimes, very softly, as if it recognised a lost tooth. You tell him what his great-great-grandmother wrote — every word — and you watch it reach him.',
+      '“She knew,” he says. “She knew, and she kept a piece of it.” He turns the splinter over. “Edric never told anyone the crown could give as well as take. Elsabet did. Look — here, on the inside, she scratched it: ONLY WHAT IS FREELY GIVEN STAYS.”',
+      'For the first time, the king looks at his daughter as if there might be another way.',
+    ],
+    onEnter: { setFlags: ['king_shown'], trust: [{ npc: 'aldric', delta: 3 }], xp: 30 },
+    next: 'c5_decide',
+  },
+  {
+    id: 'c5_ritual', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Words of the Release',
+    text: [
+      'There is a small bell above the chapel door at the side of the hall, as silent as all the others. You climb up and fit the iron tongue of the Blackhollow bell into its empty mouth — it fits, of course; Sabine Rook’s family cast them all.',
+      'Then you turn to the throne. The Release is carved around its base, as it should be — but the crown has spent two centuries twisting the words. A ritual spoken wrongly is no ritual at all.',
+    ],
+    exercise: 'c5_ritual',
+    check: { ability: 'GRM', dc: 15, label: 'Grammar check — repair the Release',
+      advantage: [{ label: 'You learned Quill’s words by heart', when: { flag: 'knows_release' } }] },
+    success: { text: ['The last word settles into place. The carving glows faintly, steady and correct.'], effects: { setFlags: ['ritual_ok'], xp: 30 }, next: 'c5_plea' },
+    failure: { text: ['Two words still look crooked to you, and there is no more time. The carving glows unevenly, like a candle in a draught.'], effects: { setFlags: ['ritual_flawed'], xp: 10 }, next: 'c5_plea' },
+  },
+  {
+    id: 'c5_plea', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Plea', speaker: 'aldric',
+    text: ['The bell is ready. The words are carved. The sleepers stand along the walls with their lanterns. Only one thing is missing: the man holding the crown must choose to let it go.'],
+    exercise: 'c5_plea',
+    check: { ability: 'SPK', dc: 16, label: 'Speaking check — ask a king to let go',
+      advantage: [{ label: 'You understood his reasons', when: { flag: 'understood_king' } }, { label: 'He has seen Elsabet’s splinter', when: { flag: 'king_shown' } }],
+      situational: [{ label: 'The Release is still flawed', value: -2, when: { flag: 'ritual_flawed' } }, { label: 'The king trusts you', value: 1, when: { trustAtLeast: { npc: 'aldric', value: 4 } } }] },
+    success: { text: ['Aldric closes his eyes. When he opens them, he nods once, to you, and once to the bell. You pull the rope.'], effects: { xp: 50 }, next: 'c5_end_bells' },
+    failure: { text: ['“No,” says the king, very gently. “I am sorry. I have heard every good argument. I have made them all to myself, every night. None of them is my daughter.”'], effects: { setFlags: ['plea_failed'] }, next: 'c5_refused' },
+  },
+  {
+    id: 'c5_refused', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The King Refuses', speaker: 'aldric',
+    text: ['The moon is rising. Aldric lifts the crown a little higher. You still have a choice — but fewer of them.'],
+    choices: finalChoices('2'),
+  },
+  {
+    id: 'c5_bargain_read', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The King’s Terms', speaker: 'aldric',
+    text: ['“An agreement,” says Aldric, and for a moment he almost smiles. “My great-great-grandfather liked agreements too.” He takes a parchment from his coat and slides it across the steps. Three short terms. Too short.'],
+    onEnter: { setFlags: ['agreement_tried'] },
+    exercise: 'c5_bargain_read',
+    check: { ability: 'INF', dc: 14, label: 'Inferencing check — find the trap in his terms' },
+    success: { text: ['“No date,” you say. “No bells. And I would be promising never to oppose you.” You push the parchment back. “Let me write one instead.”', 'Aldric inclines his head. He looks, if anything, relieved.'], effects: { setFlags: ['saw_trap'], xp: 30 }, next: 'c5_agreement' },
+    failure: { text: ['The terms seem almost reasonable. Something about them bothers you, but you cannot say what. Still, you ask to write your own version — and he allows it.'], effects: { xp: 10 }, next: 'c5_agreement' },
+  },
+  {
+    id: 'c5_agreement', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'An Agreement in Ink',
+    text: ['A fresh sheet. A borrowed pen. The king waits. Whatever you write, he will sign — if it is clear enough that he cannot find a way around it, and fair enough that he can bear it.'],
+    exercise: 'c5_agreement',
+    check: { ability: 'WRT', dc: 15, label: 'Writing check — write terms that cannot be twisted',
+      advantage: [{ label: 'You spotted the trap in his terms', when: { flag: 'saw_trap' } }, { label: 'The king trusts you', when: { trustAtLeast: { npc: 'aldric', value: 3 } } }] },
+    success: { text: ['Aldric reads your agreement twice. Then he signs it, and hands you the crown to hold while the ink dries. It is lighter than you expected. It is far heavier than you expected.'], effects: { xp: 50 }, next: 'c5_end_inkbound' },
+    failure: { text: ['Aldric reads it, picks up the pen — and adds one line in his own neat hand. “Clear,” he says. “But not clear enough.” Now the agreement says what he wants it to say.'], next: 'c5_end_bargain' },
+  },
+  {
+    id: 'c5_accept', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Price', speaker: 'aldric',
+    text: ['“A year,” you say. “And they go home tonight. All of them.”', '“All of them,” says the king. “You have my word.” He holds out his hand. When you take it, it is very cold.'],
+    next: 'c5_end_bargain',
+  },
+  {
+    id: 'c5_destroy', chapter: 5, location: 'hollow_throne', scene: 'shatter', title: 'Breaking the Crown',
+    text: ['You cross the hall in five steps and tear the crown out of the king’s hands. It is so light. You lift it high above the stone floor, and the crown begins to scream — not in sound, but in time: you feel every stolen hour inside it fighting to stay.'],
+    save: {
+      ability: 'UND', dc: 15, kind: 'save', label: 'Understanding saving throw — keep hold of your own mind as the crown breaks',
+      advantage: [{ label: 'Elsabet’s splinter steadies you', when: { item: 'crown_fragment' } }],
+      success: { text: ['You hold on to one clear thought — your own name — and throw the crown down with all your strength.'], effects: { xp: 30 }, next: 'c5_end_shattered' },
+      failure: { text: ['For a moment you forget who you are. Then your hands remember for you, and they let go.'], effects: { hp: '-2d6' }, next: 'c5_end_shattered' },
+    },
+  },
+  {
+    id: 'c5_fight', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Hollow King',
+    text: ['Aldric sighs. “I hoped you would not,” he says, and puts on the crown. The candles flicker in the wrong order. The sleepers turn their faces towards you.'],
+    combat: {
+      enemy: 'hollow_king',
+      win: { text: ['The king falls to his knees. The crown slips from his head and rolls across the floor in a slow, ringing circle, and stops at your feet.'], effects: { loot: { source: 'final' } }, next: 'c5_fallen' },
+      parley: { text: ['Aldric lowers his hands. The crown is still on his head, but his eyes are on his daughter. “Say it again,” he whispers. “Tell me again what she would want.”'], effects: { trust: [{ npc: 'aldric', delta: 2 }], setFlags: ['understood_king'] }, next: 'c5_parleyed' },
+      alternative: {
+        exercise: 'c5_alt', check: { ability: 'UND', dc: 15, label: 'Understanding check — answer the crown’s questions' },
+        success: { text: ['Every clear answer loosens the crown’s grip on him. At the last one it slides from his head.'], effects: { xp: 30 }, next: 'c5_fallen' },
+        failure: { text: ['The crown drains you — but the king is weaker than he looks. He stumbles, and the crown falls.'], effects: { hp: '-2d6' }, next: 'c5_fallen' },
+      },
+    },
+  },
+  {
+    id: 'c5_parleyed', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'A Pause in the Battle', speaker: 'aldric',
+    text: ['The hall is very quiet. The king is listening now — properly listening, perhaps for the first time in weeks.'],
+    choices: [
+      { id: 'release', label: 'Ring the bell and ask him to speak the Release', intent: 'Break the curse while he listens', when: { item: 'bell_tongue' }, showLocked: true, lockedHint: 'A bell cannot ring without its tongue.', next: 'c5_ritual' },
+      { id: 'agreement', label: 'Offer a written agreement', intent: 'Diplomacy', when: { notFlag: 'agreement_tried' }, next: 'c5_bargain_read' },
+      { id: 'destroy', label: 'Take the crown from his head and break it', intent: 'End it now', next: 'c5_destroy' },
+    ],
+  },
+  {
+    id: 'c5_fallen', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Crown at Your Feet',
+    text: ['The crown lies at your feet, ringing softly. The king does not try to reach for it. Around the walls the sleepers sway, like candle flames in a draught.'],
+    choices: [
+      { id: 'release', label: 'Ring the bell and make him speak the Release', intent: 'Mercy — undo it properly', when: { item: 'bell_tongue' }, showLocked: true, lockedHint: 'A bell cannot ring without its tongue.', next: 'c5_ritual' },
+      { id: 'shatter', label: 'Break the crown on the stones', intent: 'Finish it, whatever is lost', next: 'c5_destroy' },
+      { id: 'wear', label: 'Pick up the crown and put it on', intent: 'Power', next: 'c5_claim' },
+    ],
+  },
+  {
+    id: 'c5_claim', chapter: 5, location: 'hollow_throne', scene: 'crowned', title: 'The Weight of Gold',
+    text: ['The crown is so light. You could put it on and decide, yourself, whose hours are wasted and whose are precious. You would be fair. You would be so much fairer than him.', 'Wouldn’t you?'],
+    choices: [
+      { id: 'yes', label: 'Put on the Hollow Crown', intent: 'This cannot be undone', next: 'c5_end_crowned' },
+      { id: 'no', label: 'Step back', intent: 'Not like this', next: 'c5_decide' },
+    ],
+  },
+  { id: 'c5_end_bells', chapter: 5, location: 'hollow_throne', scene: 'dawn', title: 'The Bells Ring Again', text: [], ending: 'bells' },
+  { id: 'c5_end_inkbound', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Inkbound Peace', text: [], ending: 'inkbound' },
+  { id: 'c5_end_bargain', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Hollow Bargain', text: [], ending: 'bargain' },
+  { id: 'c5_end_shattered', chapter: 5, location: 'hollow_throne', scene: 'shatter', title: 'The Shattered Crown', text: [], ending: 'shattered' },
+  {
+    id: 'c5_freely', chapter: 5, location: 'hollow_throne', scene: 'sleepers', title: 'An Agreement Made in the Dark', present: ['tam'],
+    text: ['You walk past the king to the line of sleepers and stop in front of Tam. You speak to all of them, slowly and clearly, the way you would wake someone gently: what they agreed to, what it costs, and that an agreement made in a dream can be taken back by someone awake.'],
+    onEnter: { setFlags: ['freely_tried'] },
+    exercise: 'c5_plea',
+    check: { ability: 'SPK', dc: 15, label: 'Speaking check — reach nine dreaming people',
+      advantage: [{ label: 'You know the crown keeps only what is freely given', when: { flag: 'king_shown' } }, { label: 'The Bellwrights are ready to ring', when: { reputationAtLeast: { faction: 'bellwrights', value: 2 } } }],
+      situational: [{ label: 'Tam knows your voice from the woods', value: 1, when: { flag: 'tried_wake' } }, { label: 'Ilsa stands beside you', value: 1, when: { flag: 'companion:Ilsa' } }] },
+    success: { text: ['Tam blinks. “No,” he says, awake, to no one in particular. “I take it back.” The lantern in his hand goes out. Then the next. Then all nine.'], effects: { xp: 60 }, next: 'c5_end_freely' },
+    failure: { text: ['Tam’s eyelids flicker — but the dream holds. “Not yet,” he murmurs. The king watches you with something like pity.'], next: 'c5_decide' },
+  },
+  {
+    id: 'c5_order', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'Safe Keeping', speaker: 'varre', present: ['varre'],
+    text: ['The Lord Chancellor steps out of the shadow of a pillar as if he had been waiting for exactly this. “A wise choice,” he says, and holds out both hands, gloved in grey velvet. “The Order will keep it quiet. Quiet is all anyone really wants.”'],
+    onEnter: { reputation: [{ faction: 'order', delta: 2 }] },
+    next: 'c5_end_quiet',
+  },
+  {
+    id: 'c5_expose', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Chancellor’s Request', speaker: 'aldric', present: ['aldric', 'varre'],
+    text: ['You read the Chancellor’s note aloud: “Request the crown from the vault. Advise His Majesty it may help.” Then the dates. The vault. The feast. The fever.', 'Aldric turns, very slowly, to look at the man in grey velvet. The Chancellor does not run. He simply leaves, and the guards — Captain Holt’s guards — follow him out.', '“It made her ill,” says the king. “Not helped. Made.” He looks down at the crown as if he had never seen it before.'],
+    onEnter: { setFlags: ['exposed_done', 'understood_king', 'rev_order'], revelation: 'order', trust: [{ npc: 'aldric', delta: 2 }], reputation: [{ faction: 'order', delta: -3 }, { faction: 'crown', delta: 2 }], xp: 40 },
+    next: 'c5_decide',
+  },
+  { id: 'c5_end_freely', chapter: 5, location: 'hollow_throne', scene: 'dawn', title: 'The Freely Given Hour', text: [], ending: 'freely_given' },
+  { id: 'c5_end_quiet', chapter: 5, location: 'hollow_throne', scene: 'throne', title: 'The Quiet Hour', text: [], ending: 'quiet_hour' },
+  { id: 'c5_end_crowned', chapter: 5, location: 'hollow_throne', scene: 'crowned', title: 'The Second Hollow King', text: [], ending: 'crowned' },
+];

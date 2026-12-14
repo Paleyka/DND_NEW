@@ -1,0 +1,10 @@
+{
+  "name": "hollow-crown-lexicon-translate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Translation proxy for the Lexicon of the Wanderer (Google Cloud Translation API, Basic v2).",
+  "type": "module",
+  "main": "function.mjs",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.mjs" }
+}

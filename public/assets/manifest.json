@@ -1,0 +1,1416 @@
+{
+ "npcs": [
+  {
+   "id": "the-king",
+   "group": "royalty",
+   "path": "assets/npcs/the-king.webp",
+   "size": [
+    121,
+    107
+   ]
+  },
+  {
+   "id": "the-queen",
+   "group": "royalty",
+   "path": "assets/npcs/the-queen.webp",
+   "size": [
+    114,
+    107
+   ]
+  },
+  {
+   "id": "the-prince",
+   "group": "royalty",
+   "path": "assets/npcs/the-prince.webp",
+   "size": [
+    112,
+    107
+   ]
+  },
+  {
+   "id": "the-princess",
+   "group": "royalty",
+   "path": "assets/npcs/the-princess.webp",
+   "size": [
+    111,
+    107
+   ]
+  },
+  {
+   "id": "the-regent",
+   "group": "royalty",
+   "path": "assets/npcs/the-regent.webp",
+   "size": [
+    114,
+    107
+   ]
+  },
+  {
+   "id": "the-chancellor",
+   "group": "royalty",
+   "path": "assets/npcs/the-chancellor.webp",
+   "size": [
+    111,
+    107
+   ]
+  },
+  {
+   "id": "the-high-noble",
+   "group": "royalty",
+   "path": "assets/npcs/the-high-noble.webp",
+   "size": [
+    110,
+    107
+   ]
+  },
+  {
+   "id": "the-lady-in-waiting",
+   "group": "royalty",
+   "path": "assets/npcs/the-lady-in-waiting.webp",
+   "size": [
+    112,
+    107
+   ]
+  },
+  {
+   "id": "the-royal-advisor",
+   "group": "royalty",
+   "path": "assets/npcs/the-royal-advisor.webp",
+   "size": [
+    114,
+    107
+   ]
+  },
+  {
+   "id": "the-duke",
+   "group": "royalty",
+   "path": "assets/npcs/the-duke.webp",
+   "size": [
+    114,
+    107
+   ]
+  },
+  {
+   "id": "the-duchess",
+   "group": "royalty",
+   "path": "assets/npcs/the-duchess.webp",
+   "size": [
+    113,
+    107
+   ]
+  },
+  {
+   "id": "the-count",
+   "group": "royalty",
+   "path": "assets/npcs/the-count.webp",
+   "size": [
+    116,
+    107
+   ]
+  },
+  {
+   "id": "captain-of-the-guard",
+   "group": "military",
+   "path": "assets/npcs/captain-of-the-guard.webp",
+   "size": [
+    97,
+    109
+   ]
+  },
+  {
+   "id": "royal-knight",
+   "group": "military",
+   "path": "assets/npcs/royal-knight.webp",
+   "size": [
+    91,
+    109
+   ]
+  },
+  {
+   "id": "veteran-mercenary",
+   "group": "military",
+   "path": "assets/npcs/veteran-mercenary.webp",
+   "size": [
+    89,
+    109
+   ]
+  },
+  {
+   "id": "young-squire",
+   "group": "military",
+   "path": "assets/npcs/young-squire.webp",
+   "size": [
+    91,
+    109
+   ]
+  },
+  {
+   "id": "knight-errant",
+   "group": "military",
+   "path": "assets/npcs/knight-errant.webp",
+   "size": [
+    89,
+    109
+   ]
+  },
+  {
+   "id": "castle-guard",
+   "group": "military",
+   "path": "assets/npcs/castle-guard.webp",
+   "size": [
+    89,
+    109
+   ]
+  },
+  {
+   "id": "military-strategist",
+   "group": "military",
+   "path": "assets/npcs/military-strategist.webp",
+   "size": [
+    90,
+    109
+   ]
+  },
+  {
+   "id": "commander",
+   "group": "military",
+   "path": "assets/npcs/commander.webp",
+   "size": [
+    90,
+    109
+   ]
+  },
+  {
+   "id": "veteran-soldier",
+   "group": "military",
+   "path": "assets/npcs/veteran-soldier.webp",
+   "size": [
+    93,
+    109
+   ]
+  },
+  {
+   "id": "the-high-priest",
+   "group": "church",
+   "path": "assets/npcs/the-high-priest.webp",
+   "size": [
+    94,
+    109
+   ]
+  },
+  {
+   "id": "priestess",
+   "group": "church",
+   "path": "assets/npcs/priestess.webp",
+   "size": [
+    81,
+    109
+   ]
+  },
+  {
+   "id": "inquisitor",
+   "group": "church",
+   "path": "assets/npcs/inquisitor.webp",
+   "size": [
+    80,
+    109
+   ]
+  },
+  {
+   "id": "monk",
+   "group": "church",
+   "path": "assets/npcs/monk.webp",
+   "size": [
+    80,
+    109
+   ]
+  },
+  {
+   "id": "sister",
+   "group": "church",
+   "path": "assets/npcs/sister.webp",
+   "size": [
+    78,
+    109
+   ]
+  },
+  {
+   "id": "brother",
+   "group": "church",
+   "path": "assets/npcs/brother.webp",
+   "size": [
+    80,
+    109
+   ]
+  },
+  {
+   "id": "court-mage",
+   "group": "scholars",
+   "path": "assets/npcs/court-mage.webp",
+   "size": [
+    88,
+    94
+   ]
+  },
+  {
+   "id": "archmage",
+   "group": "scholars",
+   "path": "assets/npcs/archmage.webp",
+   "size": [
+    81,
+    94
+   ]
+  },
+  {
+   "id": "scholar",
+   "group": "scholars",
+   "path": "assets/npcs/scholar.webp",
+   "size": [
+    80,
+    94
+   ]
+  },
+  {
+   "id": "librarian",
+   "group": "scholars",
+   "path": "assets/npcs/librarian.webp",
+   "size": [
+    79,
+    94
+   ]
+  },
+  {
+   "id": "alchemist",
+   "group": "scholars",
+   "path": "assets/npcs/alchemist.webp",
+   "size": [
+    81,
+    94
+   ]
+  },
+  {
+   "id": "astrologer",
+   "group": "scholars",
+   "path": "assets/npcs/astrologer.webp",
+   "size": [
+    75,
+    94
+   ]
+  },
+  {
+   "id": "scribe",
+   "group": "scholars",
+   "path": "assets/npcs/scribe.webp",
+   "size": [
+    77,
+    94
+   ]
+  },
+  {
+   "id": "herbalist",
+   "group": "scholars",
+   "path": "assets/npcs/herbalist.webp",
+   "size": [
+    87,
+    94
+   ]
+  },
+  {
+   "id": "innkeeper",
+   "group": "commoners",
+   "path": "assets/npcs/innkeeper.webp",
+   "size": [
+    90,
+    94
+   ]
+  },
+  {
+   "id": "tavern-keeper",
+   "group": "commoners",
+   "path": "assets/npcs/tavern-keeper.webp",
+   "size": [
+    84,
+    94
+   ]
+  },
+  {
+   "id": "blacksmith",
+   "group": "commoners",
+   "path": "assets/npcs/blacksmith.webp",
+   "size": [
+    83,
+    94
+   ]
+  },
+  {
+   "id": "merchant",
+   "group": "commoners",
+   "path": "assets/npcs/merchant.webp",
+   "size": [
+    80,
+    94
+   ]
+  },
+  {
+   "id": "farmer",
+   "group": "commoners",
+   "path": "assets/npcs/farmer.webp",
+   "size": [
+    81,
+    94
+   ]
+  },
+  {
+   "id": "fisherman",
+   "group": "commoners",
+   "path": "assets/npcs/fisherman.webp",
+   "size": [
+    81,
+    94
+   ]
+  },
+  {
+   "id": "baker",
+   "group": "commoners",
+   "path": "assets/npcs/baker.webp",
+   "size": [
+    79,
+    94
+   ]
+  },
+  {
+   "id": "child",
+   "group": "commoners",
+   "path": "assets/npcs/child.webp",
+   "size": [
+    73,
+    94
+   ]
+  },
+  {
+   "id": "thief",
+   "group": "rogues",
+   "path": "assets/npcs/thief.webp",
+   "size": [
+    91,
+    94
+   ]
+  },
+  {
+   "id": "fence",
+   "group": "rogues",
+   "path": "assets/npcs/fence.webp",
+   "size": [
+    83,
+    94
+   ]
+  },
+  {
+   "id": "spy",
+   "group": "rogues",
+   "path": "assets/npcs/spy.webp",
+   "size": [
+    80,
+    94
+   ]
+  },
+  {
+   "id": "assassin",
+   "group": "rogues",
+   "path": "assets/npcs/assassin.webp",
+   "size": [
+    80,
+    94
+   ]
+  },
+  {
+   "id": "bandit-leader",
+   "group": "rogues",
+   "path": "assets/npcs/bandit-leader.webp",
+   "size": [
+    81,
+    94
+   ]
+  },
+  {
+   "id": "bandit",
+   "group": "rogues",
+   "path": "assets/npcs/bandit.webp",
+   "size": [
+    80,
+    94
+   ]
+  },
+  {
+   "id": "smuggler",
+   "group": "rogues",
+   "path": "assets/npcs/smuggler.webp",
+   "size": [
+    78,
+    94
+   ]
+  },
+  {
+   "id": "bounty-hunter",
+   "group": "rogues",
+   "path": "assets/npcs/bounty-hunter.webp",
+   "size": [
+    75,
+    94
+   ]
+  },
+  {
+   "id": "the-oracle",
+   "group": "mysterious",
+   "path": "assets/npcs/the-oracle.webp",
+   "size": [
+    87,
+    94
+   ]
+  },
+  {
+   "id": "the-hermit",
+   "group": "mysterious",
+   "path": "assets/npcs/the-hermit.webp",
+   "size": [
+    86,
+    94
+   ]
+  },
+  {
+   "id": "the-stranger",
+   "group": "mysterious",
+   "path": "assets/npcs/the-stranger.webp",
+   "size": [
+    84,
+    94
+   ]
+  },
+  {
+   "id": "the-prophecy-seer",
+   "group": "mysterious",
+   "path": "assets/npcs/the-prophecy-seer.webp",
+   "size": [
+    81,
+    94
+   ]
+  },
+  {
+   "id": "the-exile",
+   "group": "mysterious",
+   "path": "assets/npcs/the-exile.webp",
+   "size": [
+    81,
+    94
+   ]
+  },
+  {
+   "id": "the-captive",
+   "group": "mysterious",
+   "path": "assets/npcs/the-captive.webp",
+   "size": [
+    81,
+    94
+   ]
+  },
+  {
+   "id": "the-informant",
+   "group": "mysterious",
+   "path": "assets/npcs/the-informant.webp",
+   "size": [
+    78,
+    94
+   ]
+  },
+  {
+   "id": "the-madman",
+   "group": "mysterious",
+   "path": "assets/npcs/the-madman.webp",
+   "size": [
+    73,
+    94
+   ]
+  },
+  {
+   "id": "elf-noble",
+   "group": "races",
+   "path": "assets/npcs/elf-noble.webp",
+   "size": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "elf-ranger",
+   "group": "races",
+   "path": "assets/npcs/elf-ranger.webp",
+   "size": [
+    83,
+    100
+   ]
+  },
+  {
+   "id": "dwarf-smith",
+   "group": "races",
+   "path": "assets/npcs/dwarf-smith.webp",
+   "size": [
+    81,
+    100
+   ]
+  },
+  {
+   "id": "dwarf-warrior",
+   "group": "races",
+   "path": "assets/npcs/dwarf-warrior.webp",
+   "size": [
+    81,
+    100
+   ]
+  },
+  {
+   "id": "half-elf",
+   "group": "races",
+   "path": "assets/npcs/half-elf.webp",
+   "size": [
+    79,
+    100
+   ]
+  },
+  {
+   "id": "tiefling",
+   "group": "races",
+   "path": "assets/npcs/tiefling.webp",
+   "size": [
+    77,
+    100
+   ]
+  },
+  {
+   "id": "dragonborn",
+   "group": "races",
+   "path": "assets/npcs/dragonborn.webp",
+   "size": [
+    79,
+    100
+   ]
+  },
+  {
+   "id": "orc",
+   "group": "races",
+   "path": "assets/npcs/orc.webp",
+   "size": [
+    76,
+    100
+   ]
+  },
+  {
+   "id": "the-usurper",
+   "group": "adversaries",
+   "path": "assets/npcs/the-usurper.webp",
+   "size": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "cult-leader",
+   "group": "adversaries",
+   "path": "assets/npcs/cult-leader.webp",
+   "size": [
+    84,
+    100
+   ]
+  },
+  {
+   "id": "dark-mage",
+   "group": "adversaries",
+   "path": "assets/npcs/dark-mage.webp",
+   "size": [
+    82,
+    100
+   ]
+  },
+  {
+   "id": "necromancer",
+   "group": "adversaries",
+   "path": "assets/npcs/necromancer.webp",
+   "size": [
+    82,
+    100
+   ]
+  },
+  {
+   "id": "corrupted-knight",
+   "group": "adversaries",
+   "path": "assets/npcs/corrupted-knight.webp",
+   "size": [
+    79,
+    100
+   ]
+  },
+  {
+   "id": "fanatic",
+   "group": "adversaries",
+   "path": "assets/npcs/fanatic.webp",
+   "size": [
+    80,
+    100
+   ]
+  },
+  {
+   "id": "assassin-lord",
+   "group": "adversaries",
+   "path": "assets/npcs/assassin-lord.webp",
+   "size": [
+    78,
+    100
+   ]
+  },
+  {
+   "id": "the-final-antagonist",
+   "group": "adversaries",
+   "path": "assets/npcs/the-final-antagonist.webp",
+   "size": [
+    74,
+    100
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "iron-longsword",
+   "group": "weapons",
+   "path": "assets/items/iron-longsword.webp",
+   "size": [
+    114,
+    105
+   ]
+  },
+  {
+   "id": "staff-of-syntax",
+   "group": "weapons",
+   "path": "assets/items/staff-of-syntax.webp",
+   "size": [
+    92,
+    105
+   ]
+  },
+  {
+   "id": "silver-tongue",
+   "group": "weapons",
+   "path": "assets/items/silver-tongue.webp",
+   "size": [
+    126,
+    105
+   ]
+  },
+  {
+   "id": "dagger-of-hidden-meaning",
+   "group": "weapons",
+   "path": "assets/items/dagger-of-hidden-meaning.webp",
+   "size": [
+    92,
+    105
+   ]
+  },
+  {
+   "id": "blade-of-the-final-word",
+   "group": "weapons",
+   "path": "assets/items/blade-of-the-final-word.webp",
+   "size": [
+    119,
+    105
+   ]
+  },
+  {
+   "id": "travellers-leather",
+   "group": "armour",
+   "path": "assets/items/travellers-leather.webp",
+   "size": [
+    124,
+    105
+   ]
+  },
+  {
+   "id": "scholars-robe",
+   "group": "armour",
+   "path": "assets/items/scholars-robe.webp",
+   "size": [
+    95,
+    105
+   ]
+  },
+  {
+   "id": "reinforced-chainmail",
+   "group": "armour",
+   "path": "assets/items/reinforced-chainmail.webp",
+   "size": [
+    111,
+    105
+   ]
+  },
+  {
+   "id": "mantle-of-concentration",
+   "group": "armour",
+   "path": "assets/items/mantle-of-concentration.webp",
+   "size": [
+    128,
+    105
+   ]
+  },
+  {
+   "id": "armour-of-the-oathkeeper",
+   "group": "armour",
+   "path": "assets/items/armour-of-the-oathkeeper.webp",
+   "size": [
+    104,
+    105
+   ]
+  },
+  {
+   "id": "cloak-of-quiet-thoughts",
+   "group": "armour",
+   "path": "assets/items/cloak-of-quiet-thoughts.webp",
+   "size": [
+    99,
+    105
+   ]
+  },
+  {
+   "id": "aegis-of-the-ancient-scribe",
+   "group": "armour",
+   "path": "assets/items/aegis-of-the-ancient-scribe.webp",
+   "size": [
+    123,
+    105
+   ]
+  },
+  {
+   "id": "scholars-lantern",
+   "group": "accessories",
+   "path": "assets/items/scholars-lantern.webp",
+   "size": [
+    96,
+    100
+   ]
+  },
+  {
+   "id": "echo-stone",
+   "group": "accessories",
+   "path": "assets/items/echo-stone.webp",
+   "size": [
+    87,
+    100
+   ]
+  },
+  {
+   "id": "lexicon-of-ashes",
+   "group": "accessories",
+   "path": "assets/items/lexicon-of-ashes.webp",
+   "size": [
+    88,
+    100
+   ]
+  },
+  {
+   "id": "eye-of-the-seeker",
+   "group": "accessories",
+   "path": "assets/items/eye-of-the-seeker.webp",
+   "size": [
+    72,
+    100
+   ]
+  },
+  {
+   "id": "quill-of-clarity",
+   "group": "accessories",
+   "path": "assets/items/quill-of-clarity.webp",
+   "size": [
+    101,
+    100
+   ]
+  },
+  {
+   "id": "ring-of-syntax",
+   "group": "accessories",
+   "path": "assets/items/ring-of-syntax.webp",
+   "size": [
+    87,
+    100
+   ]
+  },
+  {
+   "id": "pendant-of-eloquence",
+   "group": "accessories",
+   "path": "assets/items/pendant-of-eloquence.webp",
+   "size": [
+    87,
+    100
+   ]
+  },
+  {
+   "id": "compass-of-understanding",
+   "group": "accessories",
+   "path": "assets/items/compass-of-understanding.webp",
+   "size": [
+    87,
+    100
+   ]
+  },
+  {
+   "id": "hourglass-of-stillness",
+   "group": "accessories",
+   "path": "assets/items/hourglass-of-stillness.webp",
+   "size": [
+    81,
+    100
+   ]
+  },
+  {
+   "id": "dice-of-the-trickster",
+   "group": "accessories",
+   "path": "assets/items/dice-of-the-trickster.webp",
+   "size": [
+    90,
+    100
+   ]
+  },
+  {
+   "id": "the-hollow-crown",
+   "group": "legendary",
+   "path": "assets/items/the-hollow-crown.webp",
+   "size": [
+    91,
+    100
+   ]
+  },
+  {
+   "id": "codex-of-a-thousand-words",
+   "group": "legendary",
+   "path": "assets/items/codex-of-a-thousand-words.webp",
+   "size": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "the-die-of-destiny",
+   "group": "legendary",
+   "path": "assets/items/the-die-of-destiny.webp",
+   "size": [
+    84,
+    100
+   ]
+  },
+  {
+   "id": "quill-of-the-first-scribe",
+   "group": "legendary",
+   "path": "assets/items/quill-of-the-first-scribe.webp",
+   "size": [
+    91,
+    100
+   ]
+  },
+  {
+   "id": "mirror-of-truth",
+   "group": "legendary",
+   "path": "assets/items/mirror-of-truth.webp",
+   "size": [
+    77,
+    100
+   ]
+  },
+  {
+   "id": "minor-healing-potion",
+   "group": "consumables",
+   "path": "assets/items/minor-healing-potion.webp",
+   "size": [
+    77,
+    85
+   ]
+  },
+  {
+   "id": "healing-potion",
+   "group": "consumables",
+   "path": "assets/items/healing-potion.webp",
+   "size": [
+    83,
+    85
+   ]
+  },
+  {
+   "id": "greater-healing-potion",
+   "group": "consumables",
+   "path": "assets/items/greater-healing-potion.webp",
+   "size": [
+    73,
+    85
+   ]
+  },
+  {
+   "id": "minor-mana-potion",
+   "group": "consumables",
+   "path": "assets/items/minor-mana-potion.webp",
+   "size": [
+    77,
+    85
+   ]
+  },
+  {
+   "id": "mana-potion",
+   "group": "consumables",
+   "path": "assets/items/mana-potion.webp",
+   "size": [
+    81,
+    85
+   ]
+  },
+  {
+   "id": "travellers-bread",
+   "group": "consumables",
+   "path": "assets/items/travellers-bread.webp",
+   "size": [
+    75,
+    85
+   ]
+  },
+  {
+   "id": "herbal-tea",
+   "group": "consumables",
+   "path": "assets/items/herbal-tea.webp",
+   "size": [
+    69,
+    85
+   ]
+  },
+  {
+   "id": "antidote",
+   "group": "consumables",
+   "path": "assets/items/antidote.webp",
+   "size": [
+    88,
+    85
+   ]
+  },
+  {
+   "id": "purification-potion",
+   "group": "consumables",
+   "path": "assets/items/purification-potion.webp",
+   "size": [
+    67,
+    85
+   ]
+  },
+  {
+   "id": "potion-of-insight",
+   "group": "consumables",
+   "path": "assets/items/potion-of-insight.webp",
+   "size": [
+    74,
+    85
+   ]
+  },
+  {
+   "id": "potion-of-focus",
+   "group": "consumables",
+   "path": "assets/items/potion-of-focus.webp",
+   "size": [
+    74,
+    85
+   ]
+  },
+  {
+   "id": "potion-of-fluency",
+   "group": "consumables",
+   "path": "assets/items/potion-of-fluency.webp",
+   "size": [
+    73,
+    85
+   ]
+  },
+  {
+   "id": "potion-of-precision",
+   "group": "consumables",
+   "path": "assets/items/potion-of-precision.webp",
+   "size": [
+    81,
+    85
+   ]
+  },
+  {
+   "id": "fortunes-elixir",
+   "group": "consumables",
+   "path": "assets/items/fortunes-elixir.webp",
+   "size": [
+    70,
+    85
+   ]
+  },
+  {
+   "id": "phoenix-essence",
+   "group": "consumables",
+   "path": "assets/items/phoenix-essence.webp",
+   "size": [
+    82,
+    85
+   ]
+  },
+  {
+   "id": "scroll-of-translation",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-translation.webp",
+   "size": [
+    95,
+    83
+   ]
+  },
+  {
+   "id": "scroll-of-guidance",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-guidance.webp",
+   "size": [
+    76,
+    83
+   ]
+  },
+  {
+   "id": "scroll-of-elimination",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-elimination.webp",
+   "size": [
+    93,
+    83
+   ]
+  },
+  {
+   "id": "scroll-of-recollection",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-recollection.webp",
+   "size": [
+    79,
+    83
+   ]
+  },
+  {
+   "id": "scroll-of-reconstruction",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-reconstruction.webp",
+   "size": [
+    84,
+    83
+   ]
+  },
+  {
+   "id": "scroll-of-second-chances",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-second-chances.webp",
+   "size": [
+    82,
+    83
+   ]
+  },
+  {
+   "id": "scroll-of-resistance",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-resistance.webp",
+   "size": [
+    93,
+    83
+   ]
+  },
+  {
+   "id": "scroll-of-wisdom",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-wisdom.webp",
+   "size": [
+    80,
+    83
+   ]
+  },
+  {
+   "id": "scroll-of-protection",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-protection.webp",
+   "size": [
+    93,
+    83
+   ]
+  },
+  {
+   "id": "scroll-of-reversal",
+   "group": "scrolls",
+   "path": "assets/items/scroll-of-reversal.webp",
+   "size": [
+    89,
+    83
+   ]
+  },
+  {
+   "id": "mysterious-letter",
+   "group": "quest",
+   "path": "assets/items/mysterious-letter.webp",
+   "size": [
+    74,
+    61
+   ]
+  },
+  {
+   "id": "blackhollow-inn-key",
+   "group": "quest",
+   "path": "assets/items/blackhollow-inn-key.webp",
+   "size": [
+    81,
+    61
+   ]
+  },
+  {
+   "id": "fragment-of-the-royal-seal",
+   "group": "quest",
+   "path": "assets/items/fragment-of-the-royal-seal.webp",
+   "size": [
+    66,
+    61
+   ]
+  },
+  {
+   "id": "the-knights-oath",
+   "group": "quest",
+   "path": "assets/items/the-knights-oath.webp",
+   "size": [
+    68,
+    61
+   ]
+  },
+  {
+   "id": "torn-archive-page",
+   "group": "quest",
+   "path": "assets/items/torn-archive-page.webp",
+   "size": [
+    70,
+    61
+   ]
+  },
+  {
+   "id": "royal-diary",
+   "group": "quest",
+   "path": "assets/items/royal-diary.webp",
+   "size": [
+    70,
+    61
+   ]
+  },
+  {
+   "id": "ancient-forest-map",
+   "group": "quest",
+   "path": "assets/items/ancient-forest-map.webp",
+   "size": [
+    87,
+    71
+   ]
+  },
+  {
+   "id": "ashenmoor-castle-key",
+   "group": "quest",
+   "path": "assets/items/ashenmoor-castle-key.webp",
+   "size": [
+    86,
+    71
+   ]
+  },
+  {
+   "id": "shard-of-the-hollow-crown",
+   "group": "quest",
+   "path": "assets/items/shard-of-the-hollow-crown.webp",
+   "size": [
+    87,
+    71
+   ]
+  },
+  {
+   "id": "ritual-of-unbinding",
+   "group": "quest",
+   "path": "assets/items/ritual-of-unbinding.webp",
+   "size": [
+    93,
+    71
+   ]
+  },
+  {
+   "id": "iron-fragment",
+   "group": "crafting",
+   "path": "assets/items/iron-fragment.webp",
+   "size": [
+    89,
+    87
+   ]
+  },
+  {
+   "id": "leather-scrap",
+   "group": "crafting",
+   "path": "assets/items/leather-scrap.webp",
+   "size": [
+    85,
+    87
+   ]
+  },
+  {
+   "id": "wild-herbs",
+   "group": "crafting",
+   "path": "assets/items/wild-herbs.webp",
+   "size": [
+    85,
+    87
+   ]
+  },
+  {
+   "id": "blank-parchment",
+   "group": "crafting",
+   "path": "assets/items/blank-parchment.webp",
+   "size": [
+    86,
+    87
+   ]
+  },
+  {
+   "id": "alchemical-dust",
+   "group": "crafting",
+   "path": "assets/items/alchemical-dust.webp",
+   "size": [
+    85,
+    87
+   ]
+  },
+  {
+   "id": "rune-fragment",
+   "group": "crafting",
+   "path": "assets/items/rune-fragment.webp",
+   "size": [
+    86,
+    87
+   ]
+  },
+  {
+   "id": "silver-thread",
+   "group": "crafting",
+   "path": "assets/items/silver-thread.webp",
+   "size": [
+    86,
+    87
+   ]
+  },
+  {
+   "id": "enchanted-ink",
+   "group": "crafting",
+   "path": "assets/items/enchanted-ink.webp",
+   "size": [
+    83,
+    87
+   ]
+  },
+  {
+   "id": "moonstone",
+   "group": "crafting",
+   "path": "assets/items/moonstone.webp",
+   "size": [
+    88,
+    87
+   ]
+  },
+  {
+   "id": "essence-of-knowledge",
+   "group": "crafting",
+   "path": "assets/items/essence-of-knowledge.webp",
+   "size": [
+    91,
+    87
+   ]
+  },
+  {
+   "id": "worn-satchel",
+   "group": "backpacks",
+   "path": "assets/items/worn-satchel.webp",
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "id": "ironbound-pack",
+   "group": "backpacks",
+   "path": "assets/items/ironbound-pack.webp",
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "id": "wayfarers-pack",
+   "group": "backpacks",
+   "path": "assets/items/wayfarers-pack.webp",
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "id": "starlit-pouch",
+   "group": "backpacks",
+   "path": "assets/items/starlit-pouch.webp",
+   "size": [
+    256,
+    256
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "id": "elf-ranger",
+   "path": "assets/characters/elf-ranger.webp",
+   "size": [
+    600,
+    800
+   ]
+  },
+  {
+   "id": "bard",
+   "path": "assets/characters/bard.webp",
+   "size": [
+    600,
+    800
+   ]
+  },
+  {
+   "id": "knight",
+   "path": "assets/characters/knight.webp",
+   "size": [
+    600,
+    800
+   ]
+  },
+  {
+   "id": "moon-rogue",
+   "path": "assets/characters/moon-rogue.webp",
+   "size": [
+    600,
+    800
+   ]
+  },
+  {
+   "id": "star-scholar",
+   "path": "assets/characters/star-scholar.webp",
+   "size": [
+    600,
+    800
+   ]
+  },
+  {
+   "id": "cartographer",
+   "path": "assets/characters/cartographer.webp",
+   "size": [
+    600,
+    800
+   ]
+  }
+ ],
+ "note": "Cropped from the supplied contact sheets (NPC Portrait Asset Pack, item sheet, backpack sheet). Labels baked into the sheet are cut off."
+}
